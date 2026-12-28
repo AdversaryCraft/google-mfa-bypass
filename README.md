@@ -76,7 +76,7 @@ dump_cookies.exe [--min-tier N] [--tiers 1,2] [--split]
 3. Prompts `[!] log in to Google in the Chrome window` — sign in manually.
 4. Press ENTER when signed in.
 5. Connects to the first `page` target over CDP WebSocket, merges `Network.getAllCookies` + `Storage.getCookies`, filters to `google.` / `youtube.`, tags `_tier` / `_tier_name`.
-6. Writes `Stolen_YouTube_Cookies_Tier.json` (rename to `Stolen_Google_Cookies_Tier.json` if matching the replay default).
+6. Writes to `Stolen_Google_Cookies_Tier.json`.
 
 Flags:
 - `--min-tier N` — keep tiers 1..N (default `4` = all tiers)
@@ -122,13 +122,13 @@ Verified against **Chrome 159.0.8154.113** (extraction) and **Edge 159.0.4402.55
 
 | Stage | Result |
 |-------|--------|
-| Dump — `getAllCookies=65 getCookies=65 merged=65` | ✅ |
-| Dump — 65 kept, 38 tier-1 critical | ✅ |
-| Replay — `batch inject: 65 cookies` → per-cookie fallback (1 failed: `__Host-` variant) | ✅ |
-| Replay — `64/65 ok`, `jar has 87 cookies`, `critical in jar: 39` | ✅ |
-| Cross-device session — Gmail + wider Google account loaded, no MFA prompt | ✅ |
+| Dump — `getAllCookies=65 getCookies=65 merged=65` | Pass |
+| Dump — 65 kept, 38 tier-1 critical | Pass |
+| Replay — `batch inject: 65 cookies` → per-cookie fallback (1 failed: `__Host-` variant) | Pass |
+| Replay — `64/65 ok`, `jar has 87 cookies`, `critical in jar: 39` | Pass |
+| Cross-device session — Gmail + wider Google account loaded, no MFA prompt | Pass |
 | Session lifetime | **2 hours minimum** (3+ hrs on wider Google account) |
-| DBSC off-device refresh failed as designed, but session ran to natural expiry | ✅ |
+| DBSC off-device refresh failed as designed, but session ran to natural expiry | Pass |
 
 ---
 
