@@ -118,17 +118,7 @@ Flags:
 
 ## Testing
 
-Verified against **Chrome 159.0.8154.113** (extraction) and **Edge 159.0.4402.55 on Windows 11** (replay), with **TPM present and DBSC active** on the source browser.
-
-| Stage | Result |
-|-------|--------|
-| Dump — `getAllCookies=65 getCookies=65 merged=65` | Pass |
-| Dump — 65 kept, 38 tier-1 critical | Pass |
-| Replay — `batch inject: 65 cookies` → per-cookie fallback (1 failed: `__Host-` variant) | Pass |
-| Replay — `64/65 ok`, `jar has 87 cookies`, `critical in jar: 39` | Pass |
-| Cross-device session — Gmail + wider Google account loaded, no MFA prompt | Pass |
-| Session lifetime | **2 hours minimum** (3+ hrs on wider Google account) |
-| DBSC off-device refresh failed as designed, but session ran to natural expiry | Pass |
+Verified against **Chrome 159.0.8154.113** (extraction) and **Edge 159.0.4402.55 on Windows 11** (replay), with **TPM present and DBSC active** on the source browser. Session lifetime is **2 hours minimum**.
 
 ---
 
