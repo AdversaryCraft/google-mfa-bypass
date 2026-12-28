@@ -1,4 +1,4 @@
-# google-mfa-bypass
+# cdp-cookie-replay
 
 A proof-of-concept demonstrating cross-device Google account cookie extraction and replay over the Chrome DevTools Protocol (CDP), sustaining a live authenticated session for 2+ hours with Device Bound Session Credentials (DBSC) active.
 
